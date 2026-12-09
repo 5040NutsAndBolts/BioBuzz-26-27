@@ -65,7 +65,7 @@ import java.util.function.Supplier;
             double yOut = clamp(yController.autoControl(), maxVel[1]);
             double tOut = clamp(headingController.autoControl(), maxVel[2]);
 
-            dt.fieldOrientedDrive(0, 0, tOut); // original mapping; change after hand-push test
+            dt.fieldOrientedDrive(-xOut, yOut, tOut); // original mapping; change after hand-push test
             return false;
         }
 

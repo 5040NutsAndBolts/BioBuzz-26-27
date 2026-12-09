@@ -32,7 +32,6 @@ public class RedLeftDuos extends OpMode {
         dt = new Drivetrain(hardwareMap);
         dt.odo.reset();
         motionController = new MoveToPosition();
-        motionController.dt = dt;
 
         i = new Intake(hardwareMap);
         flywheel = new Flywheel(hardwareMap);
@@ -41,42 +40,62 @@ public class RedLeftDuos extends OpMode {
 
         timer = new ElapsedTime();
     }
-    @Override
-    public void init_loop(){
+    private String step = "Spin Up";
+
+    private void setStep(String next) {
+        step = next;
         timer.reset();
     }
-    String step = "Set First Act";
+
+    @Override
+    public void start() {
+        timer.reset();   // replaces the timerReset hack; starts timing when Play is pressed
+    }
+
     @Override
     public void loop() {
-
         dt.updateOdo();
 
         switch (step) {
-            case "Set First Act":
-                flywheel.setFlywheelRPM(3000);
-                i.runIInTIn();
-                step = "Shooting";
-                if (timer.seconds() > 3.5)
-                    step = "Execute First Act";
+            case "Spin Up":
+                flywheel.setFlywheelRPM(2850);
+                setStep("Wait For Flywheel");
                 break;
-            case "Execute First Act":
-                flywheel.setFlywheelRPM(0);
-                i.CEASEALLINTAKING();
-                step = "Set Second Act";
+
+            case "Wait For Flywheel":
+                // wait for time OR for the flywheel to reach speed
+                if (timer.seconds() > 2 || flywheel.getFlywheelRPM() > 2800) {
+                    i.runIInTIn();
+                    setStep("Shooting");
+                }
                 break;
-            case "Set Second Act":
-                motionController.start(new MoveToPosition.Pose(200.0, 50.8,0), errThreshold, maxVel);
-                step = "Execute Second Act";
+
+            case "Shooting":
+                if (timer.seconds() > 6) {
+                    flywheel.setFlywheelRPM(0);
+                    flywheel.flywheelMotor.setPower(0);
+                    i.CEASEALLINTAKING();
+                    setStep("Start Move");
+                }
                 break;
-            case "Execute Second Act":
+
+            case "Start Move":
+                motionController.start(new MoveToPosition.Pose(215, 120, 0), errThreshold, maxVel);
+                setStep("Moving");
+                break;
+
+            case "Moving":
                 motionController.update();
-                step = "End";
+                // if your MoveToPosition has an isFinished()/atTarget() method, use it here:
+                // if (motionController.isFinished()) setStep("End");
                 break;
-            case "End": //end
+
+            case "End":
                 break;
         }
 
         telemetry.addData("step", step);
+        telemetry.addData("Flywheel rpm", flywheel.getFlywheelRPM());
         telemetry.addData("Timer", timer.seconds());
         telemetry.addLine(dt.toString());
         telemetry.update();
