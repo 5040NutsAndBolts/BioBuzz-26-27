@@ -18,7 +18,7 @@ public class RedLeftDuos extends OpMode {
     private MoveToPosition.Pose currentTarget;
     private Intake i;
     private double[] errThreshold = {
-            1.5, 1.5, 0.05 //cm,cm,radians
+            1, 1, 0.03 //cm,cm,radians
     };
     private double[] maxVel = {
             0.6,0.6,0.35
@@ -58,13 +58,13 @@ public class RedLeftDuos extends OpMode {
 
         switch (step) {
             case "Spin Up":
-                flywheel.setFlywheelRPM(2850);
+                flywheel.setFlywheelRPM(2600);
                 setStep("Wait For Flywheel");
                 break;
 
             case "Wait For Flywheel":
                 // wait for time OR for the flywheel to reach speed
-                if (timer.seconds() > 2 || flywheel.getFlywheelRPM() > 2800) {
+                if (timer.seconds() > 2 || flywheel.getFlywheelRPM() > 2550) {
                     i.runIInTIn();
                     setStep("Shooting");
                 }
