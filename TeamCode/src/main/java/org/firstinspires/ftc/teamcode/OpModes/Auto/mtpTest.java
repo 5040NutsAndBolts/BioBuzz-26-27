@@ -25,7 +25,7 @@ public class mtpTest extends OpMode {
 
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         dt = new Drivetrain(hardwareMap);
-        dt.odo.reset();
+
         motionController = new MoveToPosition();
         motionController.dt = dt;
 

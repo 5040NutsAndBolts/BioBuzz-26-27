@@ -16,7 +16,7 @@ public class IAndT {
 
     //okay so these are for when i inevitably do testing and
     //i need to change the sign
-    private final double iSign = 1;
+    private final double iSign = 0.8;
     private final double tSign = 1;
 
     //Constructors!!

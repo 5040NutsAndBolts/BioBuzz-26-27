@@ -14,7 +14,7 @@ public class FlowerMechanism {
         }
 
     public void deploy(){
-        flower.setPosition(0.5);
+        flower.setPosition(0.97);
     }
     public void undeploy(){
         flower.setPosition(0);
