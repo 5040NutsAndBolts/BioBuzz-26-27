@@ -15,8 +15,10 @@ public class FlowerMechanism {
 
     public void deploy(){
         flower.setPosition(0.97);
+        isActive = true;
     }
     public void undeploy(){
         flower.setPosition(0);
+        isActive = false;
     }
 }

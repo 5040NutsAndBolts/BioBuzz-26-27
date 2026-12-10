@@ -47,10 +47,15 @@ public class FullRobot extends OpMode  {
      * intake       - right trigger in
      *              - left trigger out
      *
-     * transfer     - a to flippy floppy
+     * transfer     - spins with intake
      *
      * flywheel     - circle toggle on off
      *              - up and down arrow for flywheel power
+     *
+     * ramp         - toggle with triangle
+     *
+     * slow-mode     - toggle with square
+     *
      *
      */
 
@@ -68,12 +73,17 @@ public class FullRobot extends OpMode  {
                 else i.CEASEALLINTAKING();
 
         if(gamepad1.triangleWasPressed())
-            flower.deploy();
-        if (gamepad1.dpadUpWasPressed())
-            flower.undeploy();
+        {
+            if(flower.isActive)
+                flower.undeploy();
+            else
+                flower.deploy();
+        }
 
         if(gamepad1.crossWasPressed())
             runWheel = !runWheel;
+
+        dt.toggleSlowMode(gamepad1.squareWasPressed());
 
         if(runWheel) {
             shooter.setFlywheelRPM(flywheelTarget);
