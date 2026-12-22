@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-@TeleOp(name="SwerveMotorTest", group="Test")
+@TeleOp(name="SwerveMotorTest", group="Autonomous")
 public class SwerveTest extends OpMode {
     DcMotor m1a, m1b, m2a, m2b;
     AnalogInput e1, e2;
