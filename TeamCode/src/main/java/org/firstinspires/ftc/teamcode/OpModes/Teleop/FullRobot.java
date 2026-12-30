@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Mechanism.FlowerMechanism;
 import org.firstinspires.ftc.teamcode.Mechanism.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanism.Intake;
 import org.firstinspires.ftc.teamcode.Mechanism.Drivetrain;
+import org.firstinspires.ftc.teamcode.Mechanism.Lights;
 import org.firstinspires.ftc.teamcode.Mechanism.Top;
 @TeleOp(name="FullRobot", group="Teleop")
 public class FullRobot extends OpMode  {
@@ -21,6 +22,7 @@ public class FullRobot extends OpMode  {
     private boolean runWheel;
     private FlowerMechanism flower;
     private double flywheelTarget;
+    private Lights light;
     private ElapsedTime transferTimer = new ElapsedTime();
     private boolean transferring = false;
 
@@ -40,6 +42,7 @@ public class FullRobot extends OpMode  {
         flower.undeploy();
         runWheel = false;
         flywheelTarget = 3750;
+        light = new Lights(hardwareMap, "Light");
     }
 
     /* Controller Setup
@@ -87,15 +90,21 @@ public class FullRobot extends OpMode  {
 
         if(runWheel) {
             shooter.setFlywheelRPM(flywheelTarget);
-            primed = shooter.getFlywheelRPM() >= flywheelTarget - 100;
+            primed = shooter.getFlywheelRPM() >= flywheelTarget - 50;
+
         }else {
             shooter.flywheelMotor.setPower(0);
             shooter.resetFlywheelPID();
+            primed = false;
         }
         if(gamepad1.dpadUpWasPressed())
             flywheelTarget += 50;
         if(gamepad1.dpadDownWasPressed())
             flywheelTarget -= 50;
+
+        if (primed)
+            light.setPattern(Lights.Color.GREEN);
+        else light.setPattern(Lights.Color.RED);
 
         telemetry.addData("Flywheel RPMS", shooter.getFlywheelRPM());
         telemetry.addData("Flywheel Target", flywheelTarget);

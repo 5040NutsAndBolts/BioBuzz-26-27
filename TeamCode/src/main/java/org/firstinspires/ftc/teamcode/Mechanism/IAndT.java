@@ -16,7 +16,7 @@ public class IAndT {
 
     //okay so these are for when i inevitably do testing and
     //i need to change the sign
-    private final double iSign = 0.8;
+    private final double iSign = 1;
     private final double tSign = 1;
 
     //Constructors!!
@@ -24,7 +24,7 @@ public class IAndT {
     public IAndT(@NonNull HardwareMap hardwareMap) {
         intake = hardwareMap.get(DcMotorEx.class, "Intake");
         transfer = hardwareMap.get(CRServo.class, "Transfer");
-        DEFAULT_SPEED = 0.5;
+        DEFAULT_SPEED = 0.4;
     }
     public IAndT(@NonNull HardwareMap hardwareMap, double defaultSpeed) {
         intake = hardwareMap.get(DcMotorEx.class, "Intake");

@@ -11,14 +11,15 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 public class SwerveDT {
-    private final double[] moduleX = {5,-5}; //assign the positions of the modules
-    private final double[] moduleY = {5,5}; //assign the positions of the modules
+    private final double[] moduleX = {0,0}; //assign the positions of the modules
+    private final double[] moduleY = {1,-1}; //assign the positions of the modules
     public final DcMotorEx[] motorA = new DcMotorEx[2];
     public final DcMotorEx[] motorB = new DcMotorEx[2];
     public final VoltageSensor voltageSensor;
     public AnalogInput[] steerEncoder = new AnalogInput[2];
     public double[] testValues = new double[25];
-    public double[] ZERO_OFFSET = {1.1,0.0}; // in units for radians, so 90 deg would be ~3.14
+    public double[] ZERO_OFFSET = {0.99,0.0}; // in units for radians, so 90 deg would be ~3.14
+    private final double[] DRIVE_SIGN = {1, -1};
 
     public SwerveDT(@NonNull HardwareMap hardwareMap){
         voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
@@ -48,32 +49,32 @@ public class SwerveDT {
             double targetSpeed = Math.hypot(mvx,mvy);
             double azSign = (i == 0) ? 1 : -1;
 
+            // Stick released: go home to angle 0
+            boolean idle = targetSpeed < 0.05;
+            if (idle) {
+                targetAngle = 0;
+                targetSpeed = 0;
+            }
+
             double currentAngle = azSign * readAbsoluteAngle(steerEncoder[i], ZERO_OFFSET[i]);
             double angleError = -azSign * wrapAngle(targetAngle - currentAngle);
 
-            /*WHAT WE NEED:
-             * SOMETHING TO DEAL WITH DEADZONE / OSCILATION AROUND WRAPPING POINTS
-             * 90 DEGREE OPTIMIZATION, OR SOMETHING THAT MAKES IT ACTUALY GO TO THE NEAREST POINT
-             */
-
-            if(Math.abs(angleError) > Math.PI / 2)
-            {
-
+            if (!idle && Math.abs(angleError) > Math.PI / 2) {
+                angleError = wrapAngle(angleError + Math.PI);
+                targetSpeed = -targetSpeed;
             }
 
-
-
             double turnAmt = 1;
-
             double steerCmd = clamp(angleError * turnAmt, -1, 1);
+            double driveCmd = DRIVE_SIGN[i] * clamp(targetSpeed, -1, 1);
 
-            double driveCmd = clamp(targetSpeed, -1, 1);
+
 
             double vA = driveCmd + steerCmd;
             double vB = -driveCmd + steerCmd;
 
             double totalPower = Math.max(Math.abs(vA), Math.abs(vB)); //code clamps both values equally
-            double maxPower = 0.25;
+            double maxPower = 0.8;
             if (totalPower > maxPower) {
                 vA = (vA / totalPower) * maxPower;
                 vB = (vB / totalPower) * maxPower;

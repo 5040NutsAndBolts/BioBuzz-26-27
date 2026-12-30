@@ -22,7 +22,7 @@ public class Flywheel {
     public Flywheel(HardwareMap hardwareMap) {
         flywheelMotor = hardwareMap.get(DcMotorEx.class, "Flywheel");
         battery = hardwareMap.voltageSensor.iterator().next();
-        flywheelPID = new PID(0.0005,2e-4,0,0.1,flywheelSupplier);
+        flywheelPID = new PID(0.001,2e-4,0,0.1,flywheelSupplier);
         flywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 

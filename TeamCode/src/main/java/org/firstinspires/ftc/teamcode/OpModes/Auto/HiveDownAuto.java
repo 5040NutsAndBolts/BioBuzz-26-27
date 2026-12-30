@@ -1,3 +1,15 @@
+/*
+CHRISTIAN THIS IS A NOTE TO SELF, BEFORE YOU DO ANYTHING RASH
+THIS IS THE HIVE DOWN AUTO NOT HIVE UP
+PLEASE DO NOT WASTE ANOTHER HALF HOUR WONDERING WHY CODE ISN'T BEING UPDATED
+ */
+
+
+
+
+
+
+
 package org.firstinspires.ftc.teamcode.OpModes.Auto;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -11,7 +23,7 @@ import org.firstinspires.ftc.teamcode.Mechanism.FlowerMechanism;
 import org.firstinspires.ftc.teamcode.Mechanism.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanism.Intake;
 
-@Autonomous(name="HiveSideDown", group="Autonomous")
+@Autonomous(name="HiveDown", group="Autonomous")
 public class HiveDownAuto extends OpMode {
     private Drivetrain dt;
     private Flywheel flywheel;
@@ -20,10 +32,10 @@ public class HiveDownAuto extends OpMode {
     private MoveToPosition.Pose currentTarget;
     private Intake i;
     private double[] errThreshold = {
-            1, 1, 0.02 //cm,cm,radians
+            1, 1, 0.01 //cm,cm,radians
     };
     private double[] maxVel = {
-            0.6,0.6,0.35
+            0.6,0.6,0.2
     };
 
     ElapsedTime timer;
@@ -67,48 +79,18 @@ public class HiveDownAuto extends OpMode {
 
         switch (step) {
             case "Shooting Start Move":
-                motionController.start(new MoveToPosition.Pose(40, 0, -0.65), errThreshold, maxVel);
+                motionController.start(new MoveToPosition.Pose(40, -50, 0), errThreshold, maxVel);
                 setStep("Shooting Moving");
                 break;
 
             case "Shooting Moving":
                 motionController.update();
-                if (timer.seconds() > 1.0) {
+                if (timer.seconds() > 2.0) {
                     dt.fieldOrientedDrive(0, 0, 0);
                     setStep("Spin Up");
                 }
                 break;
-            case "Spin Up":
-                flywheelTarget = 3250;
-                setStep("Wait For Flywheel");
-                break;
 
-            case "Wait For Flywheel":
-                // wait for time OR for the flywheel to reach speed
-                if (timer.seconds() > 2.5 || flywheel.getFlywheelRPM() >= 3220) {
-                    i.runIInTIn();
-                    setStep("Shooting");
-                }
-                break;
-
-            case "Shooting":
-                if (timer.seconds() > 6.5) {
-                    flywheel.setFlywheelRPM(0);
-                    flywheelTarget = 0;
-                    flywheel.flywheelMotor.setPower(0);
-                    i.CEASEALLINTAKING();
-                    setStep("Start Move");
-                }
-                break;
-
-            case "Start Move":
-                motionController.start(new MoveToPosition.Pose(220, 70, 0), errThreshold, maxVel);
-                setStep("Moving");
-                break;
-
-            case "Moving":
-                motionController.update();
-                break;
 
             case "End":
                 break;

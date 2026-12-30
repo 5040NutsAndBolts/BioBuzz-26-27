@@ -9,11 +9,6 @@ public class JustSwerve extends OpMode {
     @Override
     public void init() {
         dt = new SwerveDT(hardwareMap);
-        dt.motorA[0].resetDeviceConfigurationForOpMode();
-        dt.motorA[1].resetDeviceConfigurationForOpMode();
-        dt.motorB[0].resetDeviceConfigurationForOpMode();
-        dt.motorB[1].resetDeviceConfigurationForOpMode();
-
     }
 
     //fl port 2 fr port 3 bl port 0 br port 1
@@ -36,8 +31,8 @@ public class JustSwerve extends OpMode {
         telemetry.addData("R Target X", "%.4f", dt.testValues[7]);
         telemetry.addData("R Target Y", "%.4f", dt.testValues[8]);
         telemetry.addData("R Angle Error", "%.4f", dt.testValues[9]);
-        telemetry.addData("encL V / max", "%.3f / %.3f", dt.steerEncoder[0].getVoltage(), dt.steerEncoder[0].getMaxVoltage()); //0.660 offset
-        telemetry.addData("encR V / max", "%.3f / %.3f", dt.steerEncoder[1].getVoltage(), dt.steerEncoder[1].getMaxVoltage()); //0.999 offset
+        telemetry.addData("encL V / max", "%.3f / %.3f", dt.steerEncoder[0].getVoltage(), 1.0); //0.660 offset
+        telemetry.addData("encR V / max", "%.3f / %.3f", dt.steerEncoder[1].getVoltage(), 1.0); //0.999 offset
         telemetry.addData("Mod1A:",dt.motorA[0].getVelocity());
         telemetry.addData("Mod1B:",dt.motorB[0].getVelocity());
         telemetry.addData("Mod2A:",dt.motorA[1].getVelocity());
